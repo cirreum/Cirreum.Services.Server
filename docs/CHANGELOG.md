@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `InvocationContextAccessor` now ships in `Cirreum.Contracts`, beside its interface, and this
+  package registers that one. The type keeps its name and namespace, so code that names it
+  compiles unchanged.
+
+### Updated
+
+- Updated NuGet packages (.NET 10.0.16 security servicing wave).
+
 ## [1.7.2] - 2026-11-29
 
 ### Updated

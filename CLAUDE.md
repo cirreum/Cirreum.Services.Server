@@ -31,7 +31,8 @@ health probes).
 
 - **Extensions/Hosting** (`HostingExtensions.cs`) — the registration surface
   (`AddCoreServices`, `AddGlobalExceptionHandling`, …)
-- **Invocation** — `InvocationContextAccessor` plus `Invocation/Connections`: the
+- **Invocation** — host invocations plus `Invocation/Connections` (the default
+  `InvocationContextAccessor` ships in `Cirreum.Contracts`): the
   per-server `InvocationConnectionRegistry`, its `ConnectionRegistryLifecycle`, and
   the `ConnectionTerminationHandler` (an auth-event consumer — revocation / forced
   sign-out aborts a subject's live long-lived connections)
