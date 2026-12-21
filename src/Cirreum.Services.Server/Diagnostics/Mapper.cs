@@ -201,19 +201,12 @@ internal static class Mapper {
 		};
 	}
 
+	// An inner exception is not part of the response: its text is not written for the client.
 	private static ExceptionModel FromAlreadyExistException(AlreadyExistsException exception) {
-
-		var errors = exception.InnerException?.Message.Split(';') ?? [];
 		return new ExceptionModel {
 			StatusCode = HttpStatusCode.Conflict,
-			Detail = exception.Message,
-			Failures = [.. errors.Select(x => new FailureModel {
-				ErrorMessage = x,
-				ErrorCode = $"{HttpStatusCode.Conflict}",
-				Severity = FailureSeverity.Error
-			})]
+			Detail = exception.Message
 		};
-
 	}
 
 	private static ExceptionModel FromConflictException(ConflictException exception) {

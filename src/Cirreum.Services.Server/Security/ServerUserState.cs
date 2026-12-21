@@ -27,9 +27,9 @@ internal sealed class ServerUserState : ServerUserBase {
 			throw new InvalidOperationException("Cannot initialize from an unauthenticated user. Use SetAnonymous method.");
 		}
 
-		this._profile = new UserProfile(this._principal, TimeZoneInfo.Local.Id);
-
-		ClaimsUserProfileEnricher.EnrichProfile(this._profile, claimsIdentity, captureUnknownClaims: isDevelopment);
+		var profile = new UserProfile(this._principal, TimeZoneInfo.Local.Id);
+		ClaimsUserProfileEnricher.EnrichProfile(profile, claimsIdentity, captureUnknownClaims: isDevelopment);
+		this._profile = profile;
 		this.EnrichmentComplete();
 
 		if (!this.SessionStartTime.HasValue) {

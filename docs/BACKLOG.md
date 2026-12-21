@@ -33,16 +33,3 @@ upgrade, a coordinated multi-repo rollout).
   filed only at the top surfaces after every rung it depends on has already shipped.
 
 ## Queued
-
-### A duplicate record sends the store's error text to the client
-
-- **SemVer:** Patch
-- **Trigger:** the next Services.Server release. Fix on .NET 10 and carry to the .NET 11 branch.
-- **Noted:** 2026-12-19
-
-`Mapper.FromAlreadyExistException` splits the *inner* exception's message into `Failures`, in every
-environment. `Cirreum.Persistence.Azure` passes the `CosmosException` as that inner exception, so the
-409 body carries Cosmos's own diagnostic text. Found by reading; not yet reproduced.
-
-Return the exception's own message as `Detail`, and no failures taken from the inner exception. If
-development needs the detail, gate it on `isDev` as the other mappings do.

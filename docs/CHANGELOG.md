@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. `net10.0` applications stay on 1.x. See [MIGRATION-v2.md](MIGRATION-v2.md).
+- On `Cirreum.Domain` 6.0, which brings `Cirreum.Kernel` 3.0: `IUserState.Profile` is an
+  `IReadOnlyUserProfile`.
+
+### Fixed
+
+- A duplicate record (`AlreadyExistsException`) no longer sends its inner exception's text to the client. The
+  409 response listed that message as `failures`, in every environment; it now has only the exception's own
+  message as `detail`.
+
 ## [1.8.0] - 2026-12-14
 
 ### Changed

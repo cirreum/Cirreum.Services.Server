@@ -14,7 +14,7 @@
 		<!--
 			Service library composing over the server spine.
 		-->
-		<PackageReference Include="Cirreum.Domain" Version="5.2.1" />
+		<PackageReference Include="Cirreum.Domain" Version="6.0.0-preview.1" />
 
 		<!-- Direct reference for InvocationConnectionMetadata, stamped on the connection
 		     endpoints this package maps. Foundational, not an authentication-track package:
